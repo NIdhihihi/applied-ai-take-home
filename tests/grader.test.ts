@@ -61,8 +61,9 @@ describe("extractScore", () => {
     expect(extractScore({ score: 2.5 }, "")).toBeNull();
   });
 
-  it("does not grab unrelated digits like O(1) or Q2 from fallback text", () => {
+  it("does not grab unrelated digits like O(1), Q2, or wrong scales like 4/5", () => {
     expect(extractScore(undefined, "Question 2 mentions O(1) lookup but gives no score.")).toBeNull();
+    expect(extractScore(undefined, "Score: 4/5 — wrong denominator")).toBeNull();
     expect(extractScore(undefined, "Score: 3/4 — solid answer")).toBe(3);
     expect(extractScore(undefined, "3 - covers hashing")).toBe(3);
   });

@@ -77,8 +77,8 @@ export function extractScore(output: unknown, rawText: string): number | null {
     // Not JSON; fall through to explicit score-label patterns.
   }
 
-  // Only match an explicit leading score or "score: N", never arbitrary digits like O(1) or Q2.
-  const labeled = rawText.match(/(?:^|\bscore\s*[:=]\s*)([0-4])(?:\s*\/\s*4)?\b/i);
+  // Only match an explicit leading score or "score: N" out of 4 (reject wrong scales like 4/5).
+  const labeled = rawText.match(/(?:^|\bscore\s*[:=]\s*)([0-4])(?:\s*\/\s*4\b)?(?!\s*\/\s*\d)/i);
   if (labeled) return Number(labeled[1]);
 
   return null;
